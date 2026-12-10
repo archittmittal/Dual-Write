@@ -243,20 +243,6 @@ change: an academic mechanism must be explained in six steps before it is
 implemented, and must not be satisfied by calling a library that already
 does it.
 
-## Team and credits
-
-CollabWrite is a team project. The original repository is
-[purvanshjoshi/CollabWrite](https://github.com/purvanshjoshi/CollabWrite).
-
-| Member | GitHub |
-|--------|--------|
-| Archit Mittal | [@archittmittal](https://github.com/archittmittal) |
-| Purvansh Joshi | [@purvanshjoshi](https://github.com/purvanshjoshi) |
-| Parth Nailwal | — |
-| Vansh | — |
-
-The commit history in this repository is preserved from the original, so
-each commit shows the member who made it.
 
 ## License
 
