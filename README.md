@@ -253,6 +253,7 @@ CollabWrite is a team project. The original repository is
 | Archit Mittal | [@archittmittal](https://github.com/archittmittal) |
 | Purvansh Joshi | [@purvanshjoshi](https://github.com/purvanshjoshi) |
 | Parth Nailwal | — |
+| Vansh | — |
 
 The commit history in this repository is preserved from the original, so
 each commit shows the member who made it.

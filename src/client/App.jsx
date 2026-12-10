@@ -158,7 +158,7 @@ function DocumentList({ documents, activeId, onOpen, onCreate, onRefresh }) {
 }
 
 function InspectorModal({ token, onClose }) {
-  const [tab, setTab] = useState('purvansh');
+  const [tab, setTab] = useState('storage');
   const [data, setData] = useState(null);
   const [error, setError] = useState(null);
   const [busy, setBusy] = useState(false);
@@ -253,36 +253,36 @@ function InspectorModal({ token, onClose }) {
         <div style={{ display: 'flex', gap: '0.5rem', padding: '0.75rem 1.25rem', borderBottom: '1px solid #374151', background: '#1f2937' }}>
           <button
             type="button"
-            onClick={() => setTab('purvansh')}
+            onClick={() => setTab('storage')}
             style={{
               padding: '0.4rem 0.8rem', borderRadius: '6px', border: 'none', cursor: 'pointer',
-              background: tab === 'purvansh' ? '#2563eb' : 'transparent',
-              color: tab === 'purvansh' ? '#fff' : '#9ca3af', fontWeight: 600, fontSize: '0.85rem'
+              background: tab === 'storage' ? '#2563eb' : 'transparent',
+              color: tab === 'storage' ? '#fff' : '#9ca3af', fontWeight: 600, fontSize: '0.85rem'
             }}
           >
-            📦 Purvansh: Storage & Buffer
+            📦 Storage & Buffer
           </button>
           <button
             type="button"
-            onClick={() => setTab('parth')}
+            onClick={() => setTab('locks')}
             style={{
               padding: '0.4rem 0.8rem', borderRadius: '6px', border: 'none', cursor: 'pointer',
-              background: tab === 'parth' ? '#2563eb' : 'transparent',
-              color: tab === 'parth' ? '#fff' : '#9ca3af', fontWeight: 600, fontSize: '0.85rem'
+              background: tab === 'locks' ? '#2563eb' : 'transparent',
+              color: tab === 'locks' ? '#fff' : '#9ca3af', fontWeight: 600, fontSize: '0.85rem'
             }}
           >
-            🔒 Parth: Locks, Deadlocks & ACID
+            🔒 Locks, Deadlocks & ACID
           </button>
           <button
             type="button"
-            onClick={() => setTab('vansh')}
+            onClick={() => setTab('scheduler')}
             style={{
               padding: '0.4rem 0.8rem', borderRadius: '6px', border: 'none', cursor: 'pointer',
-              background: tab === 'vansh' ? '#2563eb' : 'transparent',
-              color: tab === 'vansh' ? '#fff' : '#9ca3af', fontWeight: 600, fontSize: '0.85rem'
+              background: tab === 'scheduler' ? '#2563eb' : 'transparent',
+              color: tab === 'scheduler' ? '#fff' : '#9ca3af', fontWeight: 600, fontSize: '0.85rem'
             }}
           >
-            ⚡ Vansh: Scheduler & Workers
+            ⚡ Scheduler & Workers
           </button>
         </div>
 
@@ -292,10 +292,10 @@ function InspectorModal({ token, onClose }) {
               ⚠️ <strong>Connection Notice:</strong> Unable to connect to backend on port 3001 ({error}). Please ensure server is running.
             </div>
           )}
-          {tab === 'purvansh' && (
+          {tab === 'storage' && (
             <div>
               <div style={{ background: '#1e3a5f', padding: '0.75rem', borderRadius: '6px', marginBottom: '1rem', fontSize: '0.82rem', color: '#bfdbfe' }}>
-                💡 <strong>Purvansh:</strong> Documents are stored in fixed 4 KB binary pages inside <code>documents.dat</code>. The Buffer Pool acts like an 8-page study desk in RAM (8 frames ~ 32 KiB), using LRU eviction and frame pinning (paperweights) during disk I/O.
+                💡 <strong>Storage & Buffer:</strong> Documents are stored in fixed 4 KB binary pages inside <code>documents.dat</code>. The Buffer Pool acts like an 8-page study desk in RAM (8 frames ~ 32 KiB), using LRU eviction and frame pinning (paperweights) during disk I/O.
               </div>
               <div style={{ display: 'grid', gridTemplateColumns: 'repeat(3, 1fr)', gap: '0.75rem', marginBottom: '1rem' }}>
                 <div style={{ background: '#1f2937', padding: '0.75rem', borderRadius: '6px', border: '1px solid #374151' }}>
@@ -326,11 +326,11 @@ function InspectorModal({ token, onClose }) {
             </div>
           )}
 
-          {tab === 'parth' && (
+          {tab === 'locks' && (
             <div>
               <div style={{ background: '#2e1065', padding: '0.75rem', borderRadius: '6px', marginBottom: '1rem', fontSize: '0.82rem', color: '#e9d5ff', display: 'flex', justifyContent: 'space-between', alignItems: 'center', gap: '0.75rem' }}>
                 <div>
-                  💡 <strong>Parth:</strong> Strict Two-Phase Locking (Shared S for readers, Exclusive X for writers). The Wait-For Graph maps queued transactions, and Tarjan's SCC cycle detector preempts the youngest victim.
+                  💡 <strong>Locks & Deadlocks:</strong> Strict Two-Phase Locking (Shared S for readers, Exclusive X for writers). The Wait-For Graph maps queued transactions, and Tarjan's SCC cycle detector preempts the youngest victim.
                 </div>
                 <button
                   type="button"
@@ -505,10 +505,10 @@ function InspectorModal({ token, onClose }) {
             </div>
           )}
 
-          {tab === 'vansh' && (
+          {tab === 'scheduler' && (
             <div>
               <div style={{ background: '#064e3b', padding: '0.75rem', borderRadius: '6px', marginBottom: '1rem', fontSize: '0.82rem', color: '#a7f3d0' }}>
-                💡 <strong>Vansh:</strong> CPU Request Scheduler rotates turns fairly among documents. The Bounded Worker Pool (4 workers) prevents CPU thread exhaustion. Real-time message queue guarantees FIFO event broadcast.
+                💡 <strong>Scheduler & Workers:</strong> CPU Request Scheduler rotates turns fairly among documents. The Bounded Worker Pool (4 workers) prevents CPU thread exhaustion. Real-time message queue guarantees FIFO event broadcast.
               </div>
               <div style={{ display: 'grid', gridTemplateColumns: 'repeat(3, 1fr)', gap: '0.75rem', marginBottom: '1rem' }}>
                 <div style={{ background: '#1f2937', padding: '0.75rem', borderRadius: '6px', border: '1px solid #374151' }}>
