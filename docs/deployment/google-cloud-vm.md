@@ -183,8 +183,8 @@ if [ "$(hostname -s)" != "collabwrite" ]; then
   echo "WRONG MACHINE: you are on $(hostname -s). SSH to the VM first."
 else
   cd ~
-  git clone https://github.com/purvanshjoshi/CollabWrite.git
-  cd CollabWrite
+  git clone https://github.com/archittmittal/Dual-Write.git
+  cd Dual-Write
   cp .env.example .env
 
   IP=$(curl -s -H "Metadata-Flavor: Google" \
@@ -301,8 +301,8 @@ gcloud compute instances start collabwrite --zone=asia-south1-a
 accounts and permissions and *none of your content*.
 
 ```bash
-cd ~/CollabWrite
-docker run --rm -v collabwrite_enginedata:/data -v $PWD:/backup alpine \
+cd ~/Dual-Write
+docker run --rm -v dual-write_enginedata:/data -v $PWD:/backup alpine \
   tar czf /backup/enginedata.tgz -C /data .
 docker compose exec -T postgres pg_dump -U collabuser collabwrite > pgdump.sql
 ```
@@ -311,15 +311,15 @@ Copy both off the VM:
 
 ```bash
 # from Cloud Shell
-gcloud compute scp collabwrite:~/CollabWrite/enginedata.tgz . --zone=asia-south1-a
-gcloud compute scp collabwrite:~/CollabWrite/pgdump.sql    . --zone=asia-south1-a
+gcloud compute scp collabwrite:~/Dual-Write/enginedata.tgz . --zone=asia-south1-a
+gcloud compute scp collabwrite:~/Dual-Write/pgdump.sql    . --zone=asia-south1-a
 ```
 
 Restore:
 
 ```bash
 docker compose down
-docker run --rm -v collabwrite_enginedata:/data -v $PWD:/backup alpine \
+docker run --rm -v dual-write_enginedata:/data -v $PWD:/backup alpine \
   sh -c "rm -rf /data/* && tar xzf /backup/enginedata.tgz -C /data"
 docker compose up -d
 ```
@@ -388,7 +388,7 @@ gcloud compute firewall-rules create allow-http-collabwrite \
 
 ```bash
 # on the VM
-cd ~/CollabWrite
+cd ~/Dual-Write
 sed -i 's|"3000:80"|"80:80"|' docker-compose.yml
 sed -i "s|^CLIENT_ORIGIN=.*|CLIENT_ORIGIN=http://<YOUR_IP>|" .env
 docker compose up -d
