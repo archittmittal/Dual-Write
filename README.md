@@ -1,5 +1,28 @@
 # CollabWrite
 
+> **Project Based Learning (PBL) — Operating Systems & Database Management Systems**
+>
+> **Submitted by:** Archit Mittal ([@archittmittal](https://github.com/archittmittal))
+>
+> CollabWrite was built as a team project. This repository is my copy of it
+> for individual PBL evaluation, with the full commit history kept as it is.
+> See [Team and credits](#team-and-credits).
+
+## PBL overview
+
+| | |
+|---|---|
+| **Subjects** | Operating Systems, Database Management Systems |
+| **Project** | Real-time collaborative editor with a hand-built storage and concurrency engine |
+| **OS concepts** | Request scheduling (FIFO, round-robin), worker pool with bounded concurrency, producer-consumer message queue, deadlock detection on a wait-for graph, memory management through a buffer pool with LRU replacement |
+| **DBMS concepts** | ACID transactions, two-phase locking with S/X modes, write-ahead logging with REDO/UNDO crash recovery, page-based storage with CRC-32 checks, B+-Tree inverted index, optimistic concurrency control |
+| **Stack** | Node.js, Express, Socket.IO, React (Vite), PostgreSQL for user, permission and audit data only, Docker |
+
+The [OS/DBMS traceability matrix](docs/architecture/os-dbms-concepts.md)
+maps each syllabus concept to the module and tests that implement it.
+
+---
+
 A real-time collaborative document editor whose concurrency control,
 persistence, indexing and crash recovery are implemented from first
 principles rather than delegated to a database.
@@ -36,8 +59,8 @@ The boundary is enforced, not merely documented: CI queries
 ## Quick start
 
 ```bash
-git clone https://github.com/purvanshjoshi/CollabWrite.git
-cd CollabWrite
+git clone https://github.com/archittmittal/Dual-Write.git
+cd Dual-Write
 npm install
 cp .env.example .env     # set JWT_SECRET to a long random value
 ```
@@ -219,6 +242,20 @@ See [`CONTRIBUTING.md`](CONTRIBUTING.md). `rules.md` applies to every
 change: an academic mechanism must be explained in six steps before it is
 implemented, and must not be satisfied by calling a library that already
 does it.
+
+## Team and credits
+
+CollabWrite is a team project. The original repository is
+[purvanshjoshi/CollabWrite](https://github.com/purvanshjoshi/CollabWrite).
+
+| Member | GitHub |
+|--------|--------|
+| Archit Mittal | [@archittmittal](https://github.com/archittmittal) |
+| Purvansh Joshi | [@purvanshjoshi](https://github.com/purvanshjoshi) |
+| Parth Nailwal | — |
+
+The commit history in this repository is preserved from the original, so
+each commit shows the member who made it.
 
 ## License
 
