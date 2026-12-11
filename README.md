@@ -4,10 +4,6 @@
 >
 > **Submitted by:** Archit Mittal ([@archittmittal](https://github.com/archittmittal))
 >
-> CollabWrite was built as a team project. This repository is my copy of it
-> for individual PBL evaluation, with the full commit history kept as it is.
-> See [Team and credits](#team-and-credits).
-
 ## PBL overview
 
 | | |
